@@ -382,5 +382,8 @@ async def async_validate_cookie(cookie: str) -> list[BindUser]:
         client = HairunApiClient(session, cookie)
         async with asyncio.timeout(REQUEST_TIMEOUT * 3):
             return await client.async_validate()
+    except TimeoutError as err:
+        # 外层总超时抛出的是裸 TimeoutError，按网络错误处理
+        raise HairunApiError(f"校验 cookie 超时: {err}") from err
     finally:
         await session.close()
