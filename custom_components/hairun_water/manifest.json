@@ -1,0 +1,12 @@
+{
+  "domain": "hairun_water",
+  "name": "青岛海润自来水",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/kyler/ha-hairun-water",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/kyler/ha-hairun-water/issues",
+  "requirements": ["cryptography>=42.0.0"],
+  "version": "1.0.0"
+}

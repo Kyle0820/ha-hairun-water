@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "青岛海润自来水",
+        "description": "请填写从微信抓包得到的 Cookie __Host-DeepTry-WeChat-Bff 的值（也可以粘贴整段 Cookie 头）。获取方法见 README 抓包教程。",
+        "data": {
+          "cookie": "Cookie（__Host-DeepTry-WeChat-Bff）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证青岛海润自来水",
+        "description": "Cookie 已失效，请重新抓包获取新的 __Host-DeepTry-WeChat-Bff 并填入。",
+        "data": {
+          "cookie": "Cookie（__Host-DeepTry-WeChat-Bff）"
+        }
+      }
+    },
+    "error": {
+      "invalid_cookie": "Cookie 不能为空",
+      "invalid_auth": "Cookie 无效或已过期",
+      "cannot_connect": "无法连接服务器",
+      "no_users": "该账号下未查询到绑定户",
+      "unknown": "发生未知错误"
+    },
+    "abort": {
+      "already_configured": "该账号已配置",
+      "reauth_successful": "重新认证成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "青岛海润自来水选项",
+        "data": {
+          "scan_interval_hours": "更新间隔（小时）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_arrears": { "name": "户总欠费" },
+      "meter_reading": { "name": "表读数" },
+      "last_bill_amount": { "name": "最近账单金额" },
+      "last_bill_usage": { "name": "最近账单用水量" },
+      "year_usage": { "name": "本年用水量" },
+      "year_fee": { "name": "本年水费" },
+      "current_price": { "name": "当前阶梯单价" }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Qingdao Hairun Water",
+        "description": "Enter the value of the __Host-DeepTry-WeChat-Bff cookie captured from the WeChat page (a full Cookie header is also accepted). See the README for a capture tutorial.",
+        "data": {
+          "cookie": "Cookie (__Host-DeepTry-WeChat-Bff)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Qingdao Hairun Water",
+        "description": "The cookie has expired. Capture a new __Host-DeepTry-WeChat-Bff cookie and enter it here.",
+        "data": {
+          "cookie": "Cookie (__Host-DeepTry-WeChat-Bff)"
+        }
+      }
+    },
+    "error": {
+      "invalid_cookie": "Cookie must not be empty",
+      "invalid_auth": "Cookie is invalid or expired",
+      "cannot_connect": "Failed to connect to the server",
+      "no_users": "No bound accounts found",
+      "unknown": "Unexpected error occurred"
+    },
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Qingdao Hairun Water options",
+        "data": {
+          "scan_interval_hours": "Update interval (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_arrears": { "name": "Total arrears" },
+      "meter_reading": { "name": "Meter reading" },
+      "last_bill_amount": { "name": "Latest bill amount" },
+      "last_bill_usage": { "name": "Latest bill usage" },
+      "year_usage": { "name": "Year-to-date usage" },
+      "year_fee": { "name": "Year-to-date water fee" },
+      "current_price": { "name": "Current tier price" }
+    }
+  }
+}

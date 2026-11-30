@@ -1,0 +1,6 @@
+{
+  "name": "青岛海润自来水",
+  "content_in_root": false,
+  "render_readme": true,
+  "homeassistant": "2025.2.0"
+}
