@@ -1,0 +1,31 @@
+{
+  "_comment": "query/authCode 的真实网关密文。live_response：2026-11-30 用已知 SM4 会话密钥向服务器发请求后拿到的响应信封；har_request/har_response：HAR 中浏览器发出的同一接口信封（会话密钥未知，仅用于校验结构与长度）。不含个人信息。",
+  "live_response": {
+    "sm4_key_hex": "c124828845e1dd3828ac0f156b7680e5",
+    "envelope": {
+      "version": 1,
+      "requestId": "E46CRtV5a96wYtXHW8xpAw",
+      "statusCode": 200,
+      "contentType": "application/json; charset=utf-8",
+      "nonce": "FTELQ6y0IAFZElkb",
+      "ciphertext": "GFYRFv1z13GJZh-WEsSwvsewpffP9a7hkbzUqVWkVQTnLKzidASgPGOBAXFpgDlEftAyi-0TsnJ52hpOOOCNOX2AHxDsqfPY7VSdjqrV7falreeDkQ1OIJDhmzkc9CbqLYLIz_PLQgix-Z6FjTgeJUmG80l1BJu3KntqBNVx1zosKgOMrouZl3hJwn_7oePkDUGeEEHH-zDhNQ"
+    }
+  },
+  "har_request": {
+    "version": 2,
+    "keyId": "gateway_sm2_2026_08",
+    "requestId": "e7CXEfNb9TxD8aj-nyFvgA",
+    "timestamp": 1796050023,
+    "nonce": "fYRqfoDWx5v3T4lw",
+    "wrappedKey": "BHSjUOsNZidAcSQDHW9qZ4Xrg_dCvbsBLnirlQ4Xllc0wi9bhCu_Uko84R6n3VoG17_EJCQp5OoVfaMYjSUigNd9-pGvuXY-oTVSIEe5hMHQFhK-bZJOCg4AiDMOF-az-vhUedPBPfjvQvbMi-L5Sf4",
+    "ciphertext": "4iaDC_NQ-D2x4cQRzhtmDkOHsq3tL6DMp9l_1EOxouF3qdS7IFviNlPMNKVKz_1BnBLKy0TtMvht8JktOByX"
+  },
+  "har_response": {
+    "version": 1,
+    "requestId": "e7CXEfNb9TxD8aj-nyFvgA",
+    "statusCode": 200,
+    "contentType": "application/json; charset=utf-8",
+    "nonce": "4QYLLv_yfni476w0",
+    "ciphertext": "sUx66f5AI2gUsK99NYp9TS8pD8gV26tGS_QeFYtexTMXY8kMJa4OZhdK-Pm9xhypZfTZH6hw7_X9lRN0QQ3vjDDtd1sVhJ5FknNrJuMTux2AB5rmBRyB9o5vlTVb-llugoitumev_EglepoNmehnEKaQUSpweL-JhZf6yIEoTS0D7skg1-YqnFvhK4RlLfK0ZiIsi5MfEv6Y5w"
+  }
+}
