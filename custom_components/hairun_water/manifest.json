@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Kyle0820/ha-hairun-water/issues",
   "requirements": ["cryptography>=42.0.0"],
-  "version": "1.1.0"
+  "version": "0.1.0"
 }
