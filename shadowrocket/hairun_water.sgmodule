@@ -1,0 +1,8 @@
+#!name=青岛海润自来水 Cookie 推送
+#!desc=打开海润公众号网页时，把 __Host-DeepTry-WeChat-Bff 推送到 Home Assistant。只需修改下面 argument 里的 ha_url 和 webhook_id。
+
+[Script]
+海润Cookie推送 = type=http-response,pattern=^https:\/\/yxwx\.qdwater\.com\.cn\/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8\/api\/v1\/,requires-body=0,timeout=10,script-path=https://raw.githubusercontent.com/kyler/ha-hairun-water/main/shadowrocket/hairun_water.js,argument=ha_url=http://homeassistant.local:8123&webhook_id=在这里填webhook_id
+
+[MITM]
+hostname = %APPEND% yxwx.qdwater.com.cn

@@ -32,8 +32,10 @@
     "step": {
       "init": {
         "title": "青岛海润自来水选项",
+        "description": "Shadowrocket 推送 Cookie 用的 webhook：\n\nwebhook ID：`{webhook_id}`\n\n地址：`{webhook_url}`\n\n把 HA 地址和 webhook ID 填到 Shadowrocket 模块的 argument 里（ha_url=…&webhook_id=…），详见 README。webhook ID 相当于密码，不要分享给他人。开启「仅允许局域网推送」后，手机不在家里网络时的推送会被 Home Assistant 忽略。",
         "data": {
-          "scan_interval_hours": "更新间隔（小时）"
+          "scan_interval_hours": "更新间隔（小时）",
+          "webhook_local_only": "仅允许局域网推送"
         }
       }
     }

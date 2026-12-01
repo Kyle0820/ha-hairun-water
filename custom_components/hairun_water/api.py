@@ -162,6 +162,10 @@ class HairunApiClient:
         """当前 cookie 值（服务器续期后会更新）。"""
         return self._cookie
 
+    def set_cookie(self, cookie: str) -> None:
+        """替换为新推送的 cookie。"""
+        self._cookie = cookie
+
     def _headers(self, method: str) -> dict[str, str]:
         return {
             "Authorization": AUTHORIZATION,

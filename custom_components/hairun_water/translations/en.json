@@ -32,8 +32,10 @@
     "step": {
       "init": {
         "title": "Qingdao Hairun Water options",
+        "description": "Webhook for pushing the cookie from Shadowrocket:\n\nWebhook ID: `{webhook_id}`\n\nURL: `{webhook_url}`\n\nPut your Home Assistant URL and the webhook ID into the Shadowrocket module argument (ha_url=…&webhook_id=…), see the README. Treat the webhook ID like a password. When \"Local network only\" is enabled, pushes from outside your home network are ignored by Home Assistant.",
         "data": {
-          "scan_interval_hours": "Update interval (hours)"
+          "scan_interval_hours": "Update interval (hours)",
+          "webhook_local_only": "Local network only"
         }
       }
     }

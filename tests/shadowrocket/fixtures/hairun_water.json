@@ -1,0 +1,85 @@
+{
+  "_comment": "请求/响应结构取自抓包（account/getBindUser 等 api/v1 接口），所有值均为合成值。",
+  "cookie": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "api_ok": {
+    "request": {
+      "url": "https://yxwx.qdwater.com.cn/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/api/v1/account/getBindUser",
+      "method": "POST",
+      "headers": {
+        "Host": "yxwx.qdwater.com.cn",
+        "Authorization": "DEEPTRY-WECHAT NONE",
+        "X-Original-Method": "GET",
+        "Content-Type": "application/vnd.deeptry.wechat-sm4-gcm+json",
+        "Origin": "https://yxwx.qdwater.com.cn",
+        "Referer": "https://yxwx.qdwater.com.cn/B0C1D2E3-F4A5-4B6C-8D7E-9F0A1B2C3D4E/",
+        "Cookie": "__Host-DeepTry-WeChat-Bff=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Type": "application/vnd.deeptry.wechat-sm4-gcm-response+json; charset=utf-8",
+        "Server": "nginx"
+      }
+    }
+  },
+  "api_ok_extra_cookies": {
+    "request": {
+      "url": "https://yxwx.qdwater.com.cn/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/api/v1/account/getUserInfo",
+      "method": "POST",
+      "headers": {
+        "cookie": "foo=bar; __Host-DeepTry-WeChat-Bff=UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU; baz=1"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/vnd.deeptry.wechat-sm4-gcm-response+json"
+      }
+    }
+  },
+  "api_expired": {
+    "request": {
+      "url": "https://yxwx.qdwater.com.cn/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/api/v1/account/getBindUser",
+      "method": "POST",
+      "headers": {
+        "Cookie": "__Host-DeepTry-WeChat-Bff=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+      }
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "WWW-Authenticate": "DeepTry.WeChat.Bff",
+        "X-DeepTry-Login-Path": "/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/bff/wechat/login"
+      }
+    }
+  },
+  "api_plain_json": {
+    "request": {
+      "url": "https://yxwx.qdwater.com.cn/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/api/v1/account/getBindUser",
+      "method": "POST",
+      "headers": {
+        "Cookie": "__Host-DeepTry-WeChat-Bff=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": { "Content-Type": "application/json" }
+    }
+  },
+  "api_no_cookie": {
+    "request": {
+      "url": "https://yxwx.qdwater.com.cn/D4E98BA7-B8C9-4F0E-B1C2-D3E5B5A6B7C8/api/v1/account/getBindUser",
+      "method": "POST",
+      "headers": { "Cookie": "__Host-DeepTry-WeChat-OAuth.0000000000000000=" }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.deeptry.wechat-sm4-gcm-response+json"
+      }
+    }
+  }
+}

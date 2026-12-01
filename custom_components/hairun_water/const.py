@@ -1,6 +1,7 @@
 """Constants for the 青岛海润自来水 (Hairun Water) integration."""
 from __future__ import annotations
 
+import re
 from datetime import timedelta
 
 DOMAIN = "hairun_water"
@@ -8,6 +9,7 @@ DOMAIN = "hairun_water"
 # 配置项键名
 CONF_COOKIE = "cookie"
 CONF_SCAN_INTERVAL_HOURS = "scan_interval_hours"
+CONF_WEBHOOK_LOCAL_ONLY = "webhook_local_only"
 
 # 凭证 cookie 名（HttpOnly，由微信 OAuth 回调下发）
 COOKIE_NAME = "__Host-DeepTry-WeChat-Bff"
@@ -45,3 +47,11 @@ REQUEST_TIMEOUT = 30
 MANUFACTURER = "青岛海润自来水集团有限公司"
 
 DEFAULT_UPDATE_INTERVAL = timedelta(hours=DEFAULT_SCAN_INTERVAL_HOURS)
+
+# webhook：默认允许外网推送；请求体上限（字节）；cookie 值格式
+DEFAULT_WEBHOOK_LOCAL_ONLY = False
+WEBHOOK_MAX_BODY = 1024
+COOKIE_PATTERN = re.compile(r"[A-Za-z0-9_-]{32,128}")
+
+# 协调器数据缓存（.storage/hairun_water.<entry_id>）版本
+STORAGE_VERSION = 1
