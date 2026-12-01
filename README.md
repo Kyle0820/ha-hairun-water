@@ -156,7 +156,7 @@ argument=ha_url=http://homeassistant.local:8123&webhook_id=在这里填webhook_i
 导入方式任选一种：
 
 - **本地模块（推荐）**：下载 `shadowrocket/hairun_water.sgmodule`，用文本编辑改好 `argument=` 后，在「文件」App 里分享给 Shadowrocket（或在 Shadowrocket「配置 → 模块」里新建本地模块并粘贴内容）。
-- **远程模块**：在「配置 → 模块」右上角 + 填 `https://raw.githubusercontent.com/kyler/ha-hairun-water/main/shadowrocket/hairun_water.sgmodule`。远程模块的内容不能直接改参数，导入后需要另存为本地模块再改 `argument=`，所以一般直接用本地模块更省事。
+- **远程模块**：在「配置 → 模块」右上角 + 填 `https://raw.githubusercontent.com/Kyle0820/ha-hairun-water/main/shadowrocket/hairun_water.sgmodule`。远程模块的内容不能直接改参数，导入后需要另存为本地模块再改 `argument=`，所以一般直接用本地模块更省事。
 - **不用模块**：把模块里 `[Script]` 下那一行加到当前配置的 `[Script]` 段，把 `yxwx.qdwater.com.cn` 加进 `[MITM]` 的 `hostname`。
 
 模块里的 `script-path` 默认指向 GitHub 上本仓库的 `shadowrocket/hairun_water.js`。如果仓库是私有的或还没推送，把 `hairun_water.js` 放进 Shadowrocket 的本地脚本目录（「配置 → 脚本」），并把 `script-path=` 改成该文件名。
