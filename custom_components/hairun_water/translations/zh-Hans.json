@@ -46,6 +46,7 @@
       "meter_reading": { "name": "表读数" },
       "last_bill_amount": { "name": "最近账单金额" },
       "last_bill_usage": { "name": "最近账单用水量" },
+      "last_bill_month": { "name": "最近账单月份" },
       "year_usage": { "name": "本年用水量" },
       "year_fee": { "name": "本年水费" },
       "current_price": { "name": "当前阶梯单价" }

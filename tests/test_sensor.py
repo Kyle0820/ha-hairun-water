@@ -1,4 +1,4 @@
-"""传感器取值规则测试：当前阶梯单价与缴费状态。
+"""传感器取值规则测试：当前阶梯单价、缴费状态与最近账单月份。
 
 需要安装 Home Assistant（sensor 模块依赖 HA），未安装时跳过。
 """
@@ -17,6 +17,8 @@ from custom_components.hairun_water.api import BindUser, WaterData  # noqa: E402
 from custom_components.hairun_water.coordinator import HairunEntryData  # noqa: E402
 from custom_components.hairun_water.sensor import (  # noqa: E402
     _current_price,
+    _last_bill_month,
+    _last_bill_month_attrs,
     _pay_status,
 )
 
@@ -83,3 +85,52 @@ def test_bad_sort_returns_none():
 )
 def test_pay_status(deposit, total, expected):
     assert _pay_status(_data(deposit=deposit, total_cash=total)) == expected
+
+
+def _flow(*items: tuple[str, str]) -> list[dict]:
+    return [{"payMon": pay, "dateB": date} for pay, date in items]
+
+
+def test_last_bill_month_bimonthly():
+    data = _data(
+        last_pay_mon="202612",
+        read_flow=_flow(("202612", "2026-12-01"), ("202610", "2026-10-01")),
+    )
+    assert _last_bill_month(data) == "2026-10~2026-11"
+    assert _last_bill_month_attrs(data) == {
+        "账期": "2026-12",
+        "起始月份": "2026-10",
+        "结束月份": "2026-11",
+        "上次抄表日期": "2026-10-01",
+        "本次抄表日期": "2026-12-01",
+    }
+
+
+def test_last_bill_month_crosses_year():
+    data = _data(
+        last_pay_mon="202602",
+        read_flow=_flow(("202512", "2025-12-01"), ("202602", "2026-02-01")),
+    )
+    assert _last_bill_month(data) == "2025-12~2026-01"
+
+
+def test_last_bill_month_single_month():
+    data = _data(
+        last_pay_mon="202601",
+        read_flow=_flow(("202601", "2026-01-02"), ("202512", "2025-12-01")),
+    )
+    assert _last_bill_month(data) == "2025-12"
+
+
+def test_last_bill_month_without_previous_record():
+    data = _data(last_pay_mon="202601", read_flow=[])
+    assert _last_bill_month(data) == "2025-12"
+    attrs = _last_bill_month_attrs(data)
+    assert attrs["上次抄表日期"] is None and attrs["本次抄表日期"] is None
+
+
+@pytest.mark.parametrize("pay_mon", [None, "", "2026-12", "202613", "abc"])
+def test_last_bill_month_invalid(pay_mon):
+    data = _data(last_pay_mon=pay_mon, read_flow=_flow(("202610", "2026-10-01")))
+    assert _last_bill_month(data) is None
+    assert _last_bill_month_attrs(data)["账期"] is None

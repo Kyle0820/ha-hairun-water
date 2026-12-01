@@ -46,6 +46,7 @@
       "meter_reading": { "name": "Meter reading" },
       "last_bill_amount": { "name": "Latest bill amount" },
       "last_bill_usage": { "name": "Latest bill usage" },
+      "last_bill_month": { "name": "Latest bill month" },
       "year_usage": { "name": "Year-to-date usage" },
       "year_fee": { "name": "Year-to-date water fee" },
       "current_price": { "name": "Current tier price" }

@@ -87,6 +87,79 @@ def _last_bill_attrs(data: HairunEntryData) -> dict[str, Any]:
     }
 
 
+def _parse_pay_mon(value: Any) -> tuple[int, int] | None:
+    """把账期 "202612" 解析成 (2026, 12)。"""
+    text = str(value or "").strip()
+    if len(text) != 6 or not text.isdigit():
+        return None
+    year, month = int(text[:4]), int(text[4:])
+    return (year, month) if 1 <= month <= 12 else None
+
+
+def _prev_month(year: int, month: int) -> tuple[int, int]:
+    return (year - 1, 12) if month == 1 else (year, month - 1)
+
+
+def _fmt_month(year: int, month: int) -> str:
+    return f"{year:04d}-{month:02d}"
+
+
+def _previous_record(data: HairunEntryData, pay: tuple[int, int]) -> dict | None:
+    """账单明细里账期早于最近账单的最近一条，即上一次抄表。"""
+    older = [
+        (parsed, record)
+        for record in data.water.read_flow
+        if (parsed := _parse_pay_mon(record.get("payMon"))) and parsed < pay
+    ]
+    return max(older, key=lambda item: item[0])[1] if older else None
+
+
+def _last_bill_months(data: HairunEntryData) -> tuple[str, str] | None:
+    """最近账单覆盖的用水月份 (起, 止)。
+
+    账期是抄表所在月（如 202612 于 12-01 抄表），用水截止到上个月；
+    起始月是上一期账期所在月（两月一抄时为 202610 → 10、11 两个月）。
+    """
+    pay = _parse_pay_mon(data.water.last_pay_mon)
+    if pay is None:
+        return None
+    end = _prev_month(*pay)
+    previous = _previous_record(data, pay)
+    start = _parse_pay_mon(previous.get("payMon")) if previous else None
+    if start is None or start > end:
+        start = end
+    return _fmt_month(*start), _fmt_month(*end)
+
+
+def _last_bill_month(data: HairunEntryData) -> str | None:
+    months = _last_bill_months(data)
+    if months is None:
+        return None
+    start, end = months
+    return end if start == end else f"{start}~{end}"
+
+
+def _last_bill_month_attrs(data: HairunEntryData) -> dict[str, Any]:
+    pay = _parse_pay_mon(data.water.last_pay_mon)
+    months = _last_bill_months(data)
+    current = next(
+        (
+            record
+            for record in data.water.read_flow
+            if pay and _parse_pay_mon(record.get("payMon")) == pay
+        ),
+        None,
+    )
+    previous = _previous_record(data, pay) if pay else None
+    return {
+        "账期": _fmt_month(*pay) if pay else None,
+        "起始月份": months[0] if months else None,
+        "结束月份": months[1] if months else None,
+        "上次抄表日期": previous.get("dateB") if previous else None,
+        "本次抄表日期": current.get("dateB") if current else None,
+    }
+
+
 def _tier_sort(data: HairunEntryData) -> int | None:
     """当前所处阶梯序号（1 起）。"""
     water = data.water
@@ -158,6 +231,13 @@ SENSORS: tuple[HairunSensorDescription, ...] = (
         native_unit_of_measurement=CURRENCY_CNY,
         value_fn=lambda d: d.water.last_bill_fee,
         attr_fn=_last_bill_attrs,
+    ),
+    HairunSensorDescription(
+        key="last_bill_month",
+        translation_key="last_bill_month",
+        icon="mdi:calendar-month",
+        value_fn=_last_bill_month,
+        attr_fn=_last_bill_month_attrs,
     ),
     HairunSensorDescription(
         key="last_bill_usage",
